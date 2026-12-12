@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>zaf</title>
+<script>
+// Old Pay me links zaf.cash/pay/2376XXXXXXXX?amount=… go to the pay page.
+var m = location.pathname.match(/^\/pay\/(\d{9,14})\/?$/);
+if (m) { var s = location.search ? '&' + location.search.slice(1) : ''; location.replace('/pay/?to=' + m[1] + s); }
+</script><link rel="stylesheet" href="/assets/site.css"></head>
+<body><div class="hero"><h1>zaf</h1><p>Cette page n’existe pas. · This page does not exist.</p></div><div class="wrap"><a class="btn" href="/">zaf.cash</a></div></body></html>

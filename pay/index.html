@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payer avec zaf</title><meta name="theme-color" content="#07884D"><meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/site.css">
+</head><body>
+<div class="top"><div class="wrap"><a href="/" class="logo" style="color:#fff;text-decoration:none">zaf</a>
+<div class="lang"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="pcm">Pidgin</button></div></div></div>
+<div class="hero"><h1 data-t="h1">Payer avec zaf</h1><p data-t="sub">Rapide et gratuit entre portefeuilles zaf.</p></div>
+<div class="wrap"><div class="card" id="card">
+  <div class="who"><div class="av" id="av">?</div><div><b id="name"></b><small id="num"></small></div></div>
+  <label for="amount" data-t="amtL">Montant</label>
+  <div class="amt"><input id="amount" inputmode="numeric" autocomplete="off" data-ph="amtPh" placeholder="0"><span>F CFA</span></div>
+  <a class="btn" id="open" href="#" data-t="open">Ouvrir zaf pour payer</a>
+  <p class="note" data-t="openNote">zaf s’ouvre sur Envoyer, avec le montant déjà saisi. Vous confirmez avec votre code.</p>
+  <div class="qr"><canvas id="qr"></canvas><p class="note" data-t="qrNote">Sur un ordinateur ? Ouvrez zaf sur votre téléphone, touchez Scanner et scannez ce code.</p></div>
+  <ol class="steps" data-t="steps"></ol>
+</div>
+<div id="bad" class="card" style="display:none"><p class="err" data-t="bad">Ce lien de paiement est incomplet.</p><a class="btn ghost" href="/" data-t="home">Découvrir zaf</a></div>
+</div>
+<div class="foot" data-t="foot">zaf · Envoyez, payez et épargnez en F CFA. Aide : 8008 · support@zaf.cash</div>
+<script src="/assets/qrcode.min.js"></script><script src="/assets/i18n.js"></script>
+<script>
+var T = {
+  h1: { fr: 'Payer avec zaf', en: 'Pay with zaf', pcm: 'Pay with zaf' },
+  sub: { fr: 'Rapide et gratuit entre portefeuilles zaf.', en: 'Fast, and free between zaf wallets.', pcm: 'E fast, and e free between zaf wallets.' },
+  amtL: { fr: 'Montant', en: 'Amount', pcm: 'Amount' },
+  amtPh: { fr: 'Montant (facultatif)', en: 'Amount (optional)', pcm: 'Amount (if you want)' },
+  open: { fr: 'Ouvrir zaf pour payer', en: 'Open zaf to pay', pcm: 'Open zaf to pay' },
+  openNote: { fr: 'zaf s’ouvre sur Envoyer, avec le montant déjà saisi. Vous confirmez avec votre code de transaction.', en: 'zaf opens on Send with the amount filled in. You confirm with your transaction PIN.', pcm: 'zaf go open for Send with the amount inside. You go confirm with your transaction PIN.' },
+  qrNote: { fr: 'Sur un ordinateur ? Ouvrez zaf sur votre téléphone, touchez Scanner et scannez ce code.', en: 'On a computer? Open zaf on your phone, tap Scan and scan this code.', pcm: 'You dey for computer? Open zaf for your phone, touch Scan and scan dis code.' },
+  steps: { fr: '<li>Pas encore zaf ? Installez l’application zaf et créez votre compte en 2 minutes.</li><li>Ou payez dans zaf : Envoyer → numéro <b id="n2"></b>.</li>', en: '<li>No zaf yet? Install the zaf app and open your account in 2 minutes.</li><li>Or pay in zaf: Send → number <b id="n2"></b>.</li>', pcm: '<li>You never get zaf? Install the zaf app and open your account for 2 minutes.</li><li>Or pay for zaf: Send → number <b id="n2"></b>.</li>' },
+  bad: { fr: 'Ce lien de paiement est incomplet. Demandez à la personne de le partager à nouveau depuis zaf.', en: 'This payment link is incomplete. Ask the person to share it again from zaf.', pcm: 'Dis payment link no complete. Ask the person make e share am again from zaf.' },
+  home: { fr: 'Découvrir zaf', en: 'Discover zaf', pcm: 'See zaf' },
+  foot: { fr: 'zaf · Envoyez, payez et épargnez en F CFA. Aide : 8008 · support@zaf.cash', en: 'zaf · Send, pay and save in F CFA. Help: 8008 · support@zaf.cash', pcm: 'zaf · Send, pay and save for F CFA. Help: 8008 · support@zaf.cash' },
+  payN: { fr: 'Payer ', en: 'Pay ', pcm: 'Pay ' }
+};
+var q = new URLSearchParams(location.search);
+var to = (q.get('to') || '').replace(/\D/g, '').replace(/^(00)?237/, '');
+if (to.length === 11 && to.indexOf('00') === 0) to = to.slice(2);
+var ok = /^6\d{8}$/.test(to);
+var n = (q.get('n') || '').slice(0, 40);
+var amtIn = document.getElementById('amount');
+var a0 = (q.get('amount') || '').replace(/\D/g, '').slice(0, 8); if (a0 && +a0 > 0) amtIn.value = Number(a0).toLocaleString('fr-FR').replace(/ /g, ' ');
+function masked(p) { return '+237 ' + p.slice(0, 3) + ' •• •• ' + p.slice(7); }
+function draw() {
+  if (!ok) { document.getElementById('card').style.display = 'none'; document.getElementById('bad').style.display = 'block'; return; }
+  var L = ZL.get(), amt = amtIn.value.replace(/\D/g, '');
+  document.getElementById('name').textContent = n ? T.payN[L] + n : T.h1[L];
+  document.getElementById('av').textContent = n ? n.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase() : 'z';
+  document.getElementById('num').textContent = masked(to);
+  var n2 = document.getElementById('n2'); if (n2) n2.textContent = masked(to);
+  var app = 'zaf://pay?to=' + to + (amt ? '&amount=' + amt : '');
+  document.getElementById('open').href = app;
+  QRCode.toCanvas(document.getElementById('qr'), 'zaf:pay?to=237' + to + '&amount=' + (amt || 0), { width: 200, margin: 1, color: { dark: '#111827', light: '#ffffff' } });
+}
+amtIn.addEventListener('input', function () { var d = amtIn.value.replace(/\D/g, '').slice(0, 8); amtIn.value = d ? Number(d).toLocaleString('fr-FR').replace(/ /g, ' ') : ''; draw(); });
+ZL.init(T, draw);
+</script></body></html>

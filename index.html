@@ -1,19 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>zaf</title>
-<meta name="theme-color" content="#07884D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307884D'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='white' text-anchor='middle'%3Ezaf%3C/text%3E%3C/svg%3E">
-<style>
-  html,body{height:100%;margin:0}
-  body{display:flex;align-items:center;justify-content:center;background:#07884D;color:#fff;
-       font:600 clamp(22px,4vw,34px)/1 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.02em}
-  span{animation:b 1.4s infinite both}span:nth-child(2){animation-delay:.2s}span:nth-child(3){animation-delay:.4s}
-  @keyframes b{0%,80%,100%{opacity:.2}40%{opacity:1}}
-  @media (prefers-reduced-motion:reduce){span{animation:none}}
-</style>
-</head>
-<body><p>loading<span>.</span><span>.</span><span>.</span></p></body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zaf · Tu paies. Je paie. C’est facile.</title><meta name="theme-color" content="#07884D">
+<meta name="description" content="zaf : envoyez, payez et épargnez en F CFA au Cameroun. Gratuit entre portefeuilles zaf.">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/site.css">
+</head><body>
+<div class="top"><div class="wrap"><span class="logo">zaf</span>
+<div class="lang"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="pcm">Pidgin</button></div></div></div>
+<div class="hero"><h1 data-t="slogan">Tu paies. Je paie. C’est facile.</h1><p data-t="promise">Envoyez de l’argent, payez vos factures et épargnez, en Francs CFA.</p></div>
+<div class="wrap">
+  <div class="card" id="ref" style="display:none"><b data-t="refT">Vous êtes invité sur zaf</b><p data-t="refP"></p></div>
+  <div class="feat">
+    <div><b data-t="f1">Envoyer gratuitement</b><span data-t="f1s">Entre portefeuilles zaf, gratuit et instantané. Vers MTN MoMo, Orange Money ou une banque aussi.</span></div>
+    <div><b data-t="f2">Payer les factures</b><span data-t="f2s">Électricité, eau, TV, crédit et forfaits, avec du cashback.</span></div>
+    <div><b data-t="f3">Épargner et njangi</b><span data-t="f3s">Objectifs d’épargne et njangi entre proches, en toute confiance.</span></div>
+    <div><b data-t="f4">Votre activité reste privée</b><span data-t="f4s">Votre historique s’ouvre avec votre code de transaction.</span></div>
+  </div>
+</div>
+<div class="foot" data-t="foot">zaf · Aide : 8008 · support@zaf.cash</div>
+<script src="/assets/i18n.js"></script>
+<script>
+var T = {
+  slogan: { fr: 'Tu paies. Je paie. C’est facile.', en: 'You pay. I pay. It’s simple.', pcm: 'You pay. Aa pay. Ee easy.' },
+  promise: { fr: 'Envoyez de l’argent, payez vos factures et épargnez, en Francs CFA.', en: 'Send money, pay bills and save, in Francs CFA.', pcm: 'Send money, pay bill and save, for Francs CFA.' },
+  refT: { fr: 'Vous êtes invité sur zaf', en: 'You are invited to zaf', pcm: 'Dem don invite you for zaf' },
+  f1: { fr: 'Envoyer gratuitement', en: 'Send for free', pcm: 'Send free' },
+  f1s: { fr: 'Entre portefeuilles zaf, gratuit et instantané. Vers MTN MoMo, Orange Money ou une banque aussi.', en: 'Between zaf wallets, free and instant. To MTN MoMo, Orange Money or a bank too.', pcm: 'Between zaf wallets, free and fast. Go MTN MoMo, Orange Money or bank too.' },
+  f2: { fr: 'Payer les factures', en: 'Pay bills', pcm: 'Pay bill' },
+  f2s: { fr: 'Électricité, eau, TV, crédit et forfaits, avec du cashback.', en: 'Electricity, water, TV, airtime and data, with cashback.', pcm: 'Light, water, TV, credit and data, with cashback.' },
+  f3: { fr: 'Épargner et njangi', en: 'Save and njangi', pcm: 'Save and njangi' },
+  f3s: { fr: 'Objectifs d’épargne et njangi entre proches, en toute confiance.', en: 'Savings goals and njangi with people you trust.', pcm: 'Savings goals and njangi with people wey you trust.' },
+  f4: { fr: 'Votre activité reste privée', en: 'Your activity stays private', pcm: 'Your activity na private' },
+  f4s: { fr: 'Votre historique s’ouvre avec votre code de transaction.', en: 'Your history opens with your transaction PIN.', pcm: 'Your history dey open with your transaction PIN.' },
+  foot: { fr: 'zaf · Aide : 8008 · support@zaf.cash', en: 'zaf · Help: 8008 · support@zaf.cash', pcm: 'zaf · Help: 8008 · support@zaf.cash' }
+};
+var ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20).toUpperCase();
+function after() {
+  if (!ref) return;
+  var L = ZL.get(), b = '<b>' + ref + '</b>';
+  document.getElementById('ref').style.display = 'block';
+  document.querySelector('[data-t="refP"]').innerHTML = { fr: 'Votre code d’invitation : ' + b + '. Saisissez-le à l’inscription dans zaf : vous recevez chacun 500 F CFA après votre premier paiement de 500 F CFA ou plus.', en: 'Your invite code: ' + b + '. Enter it when you sign up in zaf: you each get 500 F CFA after your first payment of 500 F CFA or more.', pcm: 'Your invite code: ' + b + '. Put am when you dey open account for zaf: una each go get 500 F CFA after your first payment of 500 F CFA or more.' }[L];
+}
+ZL.init(T, after);
+</script></body></html>
